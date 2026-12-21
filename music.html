@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#fff1f4">
+
+    <title>Песня для тебя ❤️</title>
+
+    <link rel="stylesheet" href="player.css">
+    <script src="player.js" defer></script>
+</head>
+
+<body>
+
+    <main class="music-page">
+
+        <a href="index.html" class="back-link">
+            ← Вернуться к открытке
+        </a>
+
+        <section class="player-card">
+
+            <div class="player-heart">♡</div>
+
+            <p class="eyebrow">МАЛЕНЬКИЙ ПОДАРОК ДЛЯ ТЕБЯ</p>
+
+            <!-- ФОТОГРАФИЯ -->
+            <div class="cover-wrapper">
+                <img
+                    src="images/her-photo.jpg"
+                    alt="Особенный человек"
+                    class="cover"
+                    id="coverImage"
+                >
+            </div>
+
+            <!-- НАЗВАНИЕ ПЕСНИ -->
+            <div class="track-info">
+
+                <h1 id="trackTitle">
+                    BIR ADAM 
+                </h1>
+
+                <p id="trackArtist">
+                    TURAR (feat.B'NDA)
+                </p>
+
+            </div>
+
+            <!-- ПРОГРЕСС ПЕСНИ -->
+            <div class="timeline">
+
+                <input
+                    type="range"
+                    id="progress"
+                    min="0"
+                    max="100"
+                    value="0"
+                    aria-label="Позиция воспроизведения"
+                >
+
+                <div class="time-labels">
+                    <span id="currentTime">0:00</span>
+                    <span id="duration">0:00</span>
+                </div>
+
+            </div>
+
+            <!-- КНОПКИ ПЛЕЕРА -->
+            <div class="player-controls">
+
+                <button id="prevButton"
+                        class="control-button"
+                        aria-label="Предыдущая песня">
+                    ⏮
+                </button>
+
+                <button id="playButton"
+                        class="play-button"
+                        aria-label="Воспроизвести">
+                    ▶
+                </button>
+
+                <button id="nextButton"
+                        class="control-button"
+                        aria-label="Следующая песня">
+                    ⏭
+                </button>
+
+            </div>
+
+            <!-- ГРОМКОСТЬ -->
+            <div class="volume-control">
+                <span>🔈</span>
+
+                <input
+                    type="range"
+                    id="volume"
+                    min="0"
+                    max="1"
+                    step="0.01"
+                    value="0.8"
+                    aria-label="Громкость"
+                >
+
+                <span>🔊</span>
+            </div>
+
+
+            <!-- АУДИО -->
+            <audio id="audioPlayer" preload="metadata"></audio>
+
+            <p class="error-message" id="playerMessage"
+               aria-live="polite"></p>
+
+        </section>
+
+
+
+    </main>
+
+</body>
+</html>

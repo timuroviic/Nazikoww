@@ -1,0 +1,301 @@
+
+/* ОСНОВНЫЕ НАСТРОЙКИ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Georgia, "Times New Roman", serif;
+    background:
+        radial-gradient(circle at top left, #ffe4eb, transparent 45%),
+        linear-gradient(135deg, #fff4f2, #fce1e8, #fff0e8);
+
+    color: #63434d;
+    overflow-x: hidden;
+}
+
+/* ГЛАВНЫЙ ЭКРАН */
+
+.page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 18px;
+}
+
+/* КАРТОЧКА */
+
+.card {
+    width: min(100%, 550px);
+    padding: 55px 45px;
+    background: rgba(255, 255, 255, 0.83);
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    border-radius: 25px;
+    text-align: center;
+
+    box-shadow:
+        0 25px 80px rgba(170, 103, 123, 0.15),
+        0 5px 20px rgba(170, 103, 123, 0.06);
+
+    backdrop-filter: blur(15px);
+
+    animation: appear 1s ease;
+}
+
+/* ВЕРХНЕЕ СЕРДЦЕ */
+
+.top-heart {
+    font-size: 55px;
+    color: #e88da7;
+    margin-bottom: 15px;
+    animation: heartbeat 1.8s infinite;
+}
+
+.small-title {
+    color: #c17b90;
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    margin-bottom: 22px;
+}
+
+/* ЗАГОЛОВОК */
+
+h1 {
+    font-size: clamp(34px, 6vw, 46px);
+    line-height: 1.25;
+    font-weight: normal;
+    color: #62434e;
+}
+
+h1 span {
+    color: #db819b;
+}
+
+/* ЦВЕТОК */
+
+.flower {
+    font-size: 49px;
+    margin: 22px 0;
+}
+
+/* ОПИСАНИЕ */
+
+.description {
+    color: #92747d;
+    font-size: 15px;
+    line-height: 1.9;
+    max-width: 390px;
+    margin: 0 auto;
+}
+
+/* РАЗДЕЛИТЕЛЬ */
+
+.heart-divider {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 28px 0;
+    color: #e58ba4;
+}
+
+.heart-divider::before,
+.heart-divider::after {
+    content: "";
+    height: 1px;
+    flex: 1;
+    background: #f0c8d2;
+}
+
+/* КНОПКА */
+
+.love-button {
+    padding: 15px 30px;
+    color: white;
+    background: linear-gradient(135deg, #e99ab0, #d77794);
+    border: none;
+    border-radius: 50px;
+
+    font-family: Georgia, serif;
+    font-size: 15px;
+
+    cursor: pointer;
+    box-shadow: 0 8px 22px rgba(207, 114, 143, 0.25);
+
+    transition: 0.3s;
+}
+
+.love-button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(207, 114, 143, 0.35);
+}
+
+.love-button:active {
+    transform: scale(0.96);
+}
+
+/* СЕКРЕТНОЕ ПИСЬМО */
+
+.secret-message {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transform: translateY(15px);
+    transition:
+        max-height 0.8s ease,
+        opacity 0.5s ease,
+        transform 0.5s ease;
+}
+
+.secret-message.show {
+    max-height: 500px;
+    opacity: 1;
+    transform: translateY(0);
+    margin-top: 30px;
+}
+
+.letter-title {
+    color: #d77794;
+    font-size: 23px;
+    margin-bottom: 18px;
+}
+
+.secret-message p {
+    color: #886773;
+    font-size: 15px;
+    line-height: 1.9;
+    margin-bottom: 13px;
+}
+
+.letter-heart {
+    font-size: 28px;
+    margin: 17px 0;
+}
+
+.letter-signature {
+    color: #d77794 !important;
+    font-style: italic;
+}
+
+/* ПОДПИСЬ */
+
+.footer-note {
+    margin-top: 32px;
+    font-size: 12px;
+    color: #bd929e;
+    letter-spacing: 1px;
+}
+
+.bottom-text {
+    margin-top: 25px;
+    color: #b77f90;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+/* ЛЕТАЮЩИЕ СЕРДЕЧКИ */
+
+.hearts-layer {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.floating-heart {
+    position: absolute;
+    bottom: -40px;
+    animation: floatUp 4s ease-in forwards;
+    pointer-events: none;
+    color: #e98ca7;
+}
+
+/* АНИМАЦИИ */
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.17);
+    }
+}
+
+@keyframes floatUp {
+    0% {
+        opacity: 0;
+        transform: translateY(0) rotate(0);
+    }
+
+    15% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-110vh) rotate(35deg);
+    }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ТЕЛЕФОНЫ */
+
+@media (max-width: 500px) {
+
+    .page {
+        padding: 25px 14px;
+    }
+
+    .card {
+        padding: 40px 23px;
+        border-radius: 20px;
+    }
+
+    h1 {
+        font-size: 34px;
+    }
+
+    .description {
+        font-size: 14px;
+    }
+
+    .secret-message p {
+        font-size: 14px;
+    }
+}
+.listen-button {
+    display: inline-block;
+    margin-top: 14px;
+    padding: 13px 24px;
+    color: #c86686;
+    border: 1px solid #e9b9c9;
+    border-radius: 30px;
+    text-decoration: none;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.listen-button:hover {
+    background: #fff0f4;
+    transform: translateY(-2px);
+}
